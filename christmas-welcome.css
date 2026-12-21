@@ -1,0 +1,46 @@
+
+#santa-christmas{font-family:Arial,sans-serif;direction:ltr}
+#santa-christmas .stage{position:relative;max-width:560px;height:clamp(480px,76vw,620px);margin:auto;overflow:hidden;border-radius:22px;background:#1a1038 url("./christmas-tree.jpg") center 48%/cover no-repeat;isolation:isolate;color:#fff;box-shadow:0 12px 40px #18072825}
+#santa-christmas .stage::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#100b2ccc 0%,transparent 34%,transparent 60%,#170b2a55 100%);pointer-events:none}
+#santa-christmas .moon{position:absolute;top:24px;right:24px;width:40px;height:40px;border-radius:50%;background:#ffeac4;box-shadow:0 0 32px #ffdf9a9c;opacity:.8}
+#santa-christmas .flight{position:absolute;top:11%;left:0;display:flex;align-items:center;font-size:clamp(32px,8vw,52px);white-space:nowrap;filter:drop-shadow(0 5px 5px #0e042c90);animation:scFlight 4.8s .25s linear both;z-index:4}
+#santa-christmas .santa{display:inline-block;transform:rotate(-8deg);position:relative;animation:scBob .8s infinite alternate}
+#santa-christmas .santa b{display:block;font-size:.7em;position:absolute;top:-.5em;left:.4em;font-weight:400}
+#santa-christmas .reins{width:24px;height:2px;background:#ffd598;transform:rotate(-7deg);margin:0 -4px}
+#santa-christmas .deer{display:inline-block;transform:scaleX(-1);animation:scDeer .5s infinite alternate}
+#santa-christmas .trail{position:absolute;right:100%;top:70%;width:115px;height:5px;border-radius:50%;background:linear-gradient(90deg,transparent,#ffe8a5);box-shadow:0 0 10px #ffe8ad}
+#santa-christmas .snow{position:absolute;z-index:8;top:-25px;color:#fff;pointer-events:none;animation:scSnow linear infinite;text-shadow:0 0 7px #fff}
+#santa-christmas .parcel{position:absolute;top:-60px;left:var(--left);width:var(--size);height:var(--size);transform-origin:center;z-index:3;animation:scDrop 1.5s var(--delay) cubic-bezier(.36,.09,.75,1) both}
+#santa-christmas .box{position:absolute;inset:20% 5% 0;background:linear-gradient(135deg,#ffffff33,transparent 55%),var(--color);border-radius:3px;box-shadow:inset -6px -4px 0 #0002,0 4px 5px #251d4d70}
+#santa-christmas .box:after{content:"";position:absolute;width:18%;height:100%;left:41%;background:linear-gradient(90deg,#f3b84d,#fff0b0,#e6a739)}
+#santa-christmas .lid{position:absolute;top:15%;left:0;right:0;height:25%;border-radius:3px;background:linear-gradient(140deg,#ffffff44,transparent),var(--color);box-shadow:0 2px 3px #0004}
+#santa-christmas .lid:after{content:"";position:absolute;width:18%;height:100%;left:41%;background:#ffdf8b}
+#santa-christmas .bow{position:absolute;left:50%;top:8%;width:36%;height:23%;transform:translateX(-50%);z-index:1}
+#santa-christmas .bow:before,#santa-christmas .bow:after{content:"";position:absolute;width:52%;height:80%;background:#ffdf8b;border:1px solid #ffeab5;box-shadow:inset 0 3px 4px #aa5a2c55;border-radius:60% 70% 20% 60%;left:0;transform:rotate(25deg)}
+#santa-christmas .bow:after{left:50%;transform:scaleX(-1) rotate(25deg)}
+#santa-christmas .parcel.special .lid{animation:scLid .8s 5.2s ease-out both}
+#santa-christmas .parcel.special .bow{animation:scLid .8s 5.2s ease-out both}
+#santa-christmas .burst{position:absolute;left:50%;top:76%;width:18px;height:18px;transform:translate(-50%,-50%);z-index:4;pointer-events:none;opacity:0;animation:scBurst 1.1s 5.1s ease-out both;background:radial-gradient(circle,#fff 10%,#ffdc89 35%,transparent 68%)}
+#santa-christmas .greeting{position:absolute;z-index:5;left:50%;top:40%;width:min(85%,360px);padding:24px 14px 22px;transform:translate(-50%,-50%);text-align:center;background:linear-gradient(150deg,#2c1649f5,#50286ff0);border:1px solid #ffdc8dbb;border-radius:20px;box-shadow:0 6px 40px #13062488,inset 0 0 24px #dcb0ff20;opacity:0;animation:scMessage .9s 5.6s cubic-bezier(.18,.75,.23,1.1) both}
+#santa-christmas .greeting .star{color:#ffdc8b;font-size:20px;letter-spacing:4px}
+#santa-christmas .greeting .intro{color:#f4dfb8;margin:7px 0;font-size:13px}
+#santa-christmas h2{color:#ffe8b5;font-family:Georgia,serif;font-size:clamp(25px,6vw,35px);margin:9px 0 12px;line-height:1.13}
+#santa-christmas .wish{font-size:15px;line-height:1.5;margin:0 auto 15px;max-width:290px;color:#f9f0ff}
+#santa-christmas .signature{font-family:Georgia,serif;color:#ffddaa;font-size:20px;font-style:italic;line-height:1.25}
+#santa-christmas .controls{display:flex;justify-content:center;margin:12px auto 0}
+#santa-christmas .controls button{font:inherit;border:1px solid #8886;border-radius:22px;padding:10px 24px;background:transparent;color:inherit;min-height:44px}
+@keyframes scFlight{0%{transform:translate(-115%,5px)}20%{transform:translate(1%,22px)}70%{transform:translate(105%,4px)}100%{transform:translate(220%,-24px)}}
+@keyframes scBob{to{transform:translateY(-5px) rotate(6deg)}}@keyframes scDeer{to{transform:translateY(4px) scaleX(-1) rotate(5deg)}}
+@keyframes scSnow{0%{transform:translate(0,-10px)}100%{transform:translate(38px,680px) rotate(180deg);opacity:.2}}
+@keyframes scDrop{0%{top:14%;opacity:0;transform:rotate(-25deg) scale(.5)}8%{opacity:1}70%{top:var(--landing);transform:rotate(12deg) scale(1.05);opacity:1}83%{top:calc(var(--landing) - 5%);transform:rotate(-8deg) scale(.98)}100%{top:var(--landing);opacity:1;transform:rotate(var(--tilt))}}
+@keyframes scLid{to{transform:translate(-26px,-48px) rotate(-35deg);opacity:.95}}
+@keyframes scBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(1)}40%{opacity:1;transform:translate(-50%,-50%) scale(13)}100%{opacity:0;transform:translate(-50%,-50%) scale(25)}}
+@keyframes scMessage{from{opacity:0;transform:translate(-50%,25%) scale(.25)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@media(prefers-reduced-motion:reduce){#santa-christmas *{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important}}
+
+#santa-christmas{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#11091fef;box-sizing:border-box;padding:12px;overscroll-behavior:contain}
+#santa-christmas .stage{width:min(100%,560px);max-height:calc(100dvh - 82px);min-height:0;height:min(620px,calc(100dvh - 82px));margin:0;flex:0 1 auto}
+#santa-christmas .controls{margin-top:10px;flex-shrink:0}
+#santa-christmas .controls button{color:#fff;background:#4f2c74;border:1px solid #e8c986aa;font-size:14px;font-weight:600;min-width:170px}
+#santa-christmas.sc-closing{opacity:0;pointer-events:none;transition:opacity .4s ease}
+@media print{#santa-christmas{display:none!important}}

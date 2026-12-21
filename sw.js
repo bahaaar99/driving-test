@@ -1,11 +1,14 @@
-const CACHE_NAME = 'dl25-christmas-2026-v2';
+const CACHE_NAME = 'dl25-christmas-2026-v3';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json?v=christmas-2026',
   './icon-christmas-180.png',
   './icon-christmas-192.png',
-  './icon-christmas-512.png'
+  './icon-christmas-512.png',
+  './christmas-welcome.css?v=2026',
+  './christmas-welcome.js?v=2026',
+  './christmas-tree.jpg'
 ];
 
 self.addEventListener('install', e => {
