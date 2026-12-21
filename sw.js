@@ -1,10 +1,11 @@
-const CACHE_NAME = 'dl25-v1';
+const CACHE_NAME = 'dl25-christmas-2026-v2';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.json',
-  './icon-192.png',
-  './icon-512.png'
+  './manifest.json?v=christmas-2026',
+  './icon-christmas-180.png',
+  './icon-christmas-192.png',
+  './icon-christmas-512.png'
 ];
 
 self.addEventListener('install', e => {
@@ -15,7 +16,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys().then(keys => 
-      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+      Promise.all(keys.filter(k => k !== CACHE_NAME && (k === 'dl25-v1' || k.startsWith('dl25-christmas-'))).map(k => caches.delete(k)))
     )
   );
   self.clients.claim();
